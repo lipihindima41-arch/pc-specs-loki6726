@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сборка ПК — loki6726</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a23;
+    --text: #e8ebf2;
+    --muted: #9aa3b5;
+    --accent: #58c4ff;
+    --accent-warm: #ffb454;
+    --border: #262c3a;
+    --radius: 14px;
+    --pad: 16px;
+    --pad-lg: 32px;
+    --content: 880px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    padding: var(--pad-lg) var(--pad);
+  }
+  main, header, footer { max-width: var(--content); margin: 0 auto; }
+  header { text-align: center; padding: var(--pad-lg) 0; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); margin-top: 8px; font-size: 1.05rem; }
+  section { margin-bottom: var(--pad-lg); }
+  h2 {
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: var(--pad);
+  }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { color: var(--muted); font-weight: 600; width: 220px; white-space: nowrap; }
+  td { color: var(--text); }
+  .note { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--pad); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--pad) calc(var(--pad) + 4px);
+    text-align: center;
+  }
+  .card b { display: block; font-size: 1.5rem; color: var(--accent-warm); }
+  .card span { color: var(--muted); font-size: 0.9rem; }
+  .placeholder { color: var(--accent-warm); }
+  footer { color: var(--muted); font-size: 0.88rem; text-align: center; padding: var(--pad) 0; border-top: 1px solid var(--border); }
+  a { color: var(--accent); }
+  a:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    th, td { display: block; width: 100%; }
+    th { width: auto; padding-bottom: 2px; }
+    td { padding-top: 0; padding-bottom: 12px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    th { color: #444; } td { color: #111; }
+    .card { background: #f4f4f4; border-color: #ddd; }
+    .card b { color: #b56a00; }
+    h2 { color: #005a9e; }
+    table { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Сборка ПК <span>loki6726</span></h1>
+  <p class="lead">Полные характеристики стримерского компьютера — по данным диагностики DirectX и Windows, снятым 30.12.2026</p>
+</header>
+<main>
+  <section aria-label="Ключевые показатели">
+    <div class="cards">
+      <div class="card"><b>RTX 2060 SUPER</b><span>Видеокарта · 8 ГБ</span></div>
+      <div class="card"><b>24 потока</b><span>Xeon E5-2670 v3 · 12 ядер</span></div>
+      <div class="card"><b>16 ГБ</b><span>Оперативная память</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sys">
+    <h2 id="sys">Система</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Имя компьютера</th><td>DESKTOP-1LITU41</td></tr>
+        <tr><th scope="row">Операционная система</th><td>Windows 10 Pro, 64-разрядная</td></tr>
+        <tr><th scope="row">Версия</th><td>22H2, сборка 19045.3803</td></tr>
+        <tr><th scope="row">Дата установки ОС</th><td>22.08.2026</td></tr>
+        <tr><th scope="row">DirectX</th><td>DirectX 12</td></tr>
+        <tr><th scope="row">BIOS</th><td>5.11</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="hw">
+    <h2 id="hw">Железо</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Процессор</th><td>Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30 ГГц — 12 ядер / 24 логических потока</td></tr>
+        <tr><th scope="row">Видеокарта</th><td>NVIDIA GeForce RTX 2060 SUPER — видеопамять 8 ГБ</td></tr>
+        <tr><th scope="row">Оперативная память</th><td>16,0 ГБ (16384 МБ)</td></tr>
+        <tr><th scope="row">Диск C:</th><td>SSD — накопитель на твердотельной памяти</td></tr>
+        <tr><th scope="row">Диск E:</th><td>HDD — обычный жёсткий диск</td></tr>
+        <tr><th scope="row">Монитор</th><td>Generic PnP Monitor — разрешение 1920×1080, частота 100 Гц, HDR не поддерживается</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Точная модель монитора в системе не сохраняется (Windows показывает «Generic PnP Monitor»). Реальное название указано на наклейке сзади монитора — <span class="placeholder">добавить модель</span>.</p>
+  </section>
+
+  <section aria-labelledby="audio">
+    <h2 id="audio">Звук и связь</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Вывод звука (наушники)</th><td>Динамики (aegis (GL 560))</td></tr>
+        <tr><th scope="row">Микрофон</th><td>Микрофон (ME6S)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="explain">
+    <h2 id="explain">Простыми словами</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Процессор</th><td>Рабочий 12-ядерный «производственный» Xeon — 24 потока дают запас для стрима: игра + OBS + чат идут одновременно без просадок.</td></tr>
+        <tr><th scope="row">Видеокарта</th><td>RTX 2060 SUPER — уверенный 1080p-гейминг в высоких настройках, а аппаратный NVENC-кодер сам кодирует стрим, почти не нагружая процессор.</td></tr>
+        <tr><th scope="row">Память</th><td>16 ГБ — комфортный объём для игр и стрима одновременно.</td></tr>
+        <tr><th scope="row">Диски</th><td>Система на SSD — быстрая загрузка игр и Windows; HDD — для архива записей стримов и тяжёлых файлов.</td></tr>
+        <tr><th scope="row">Монитор</th><td>1080p при 100 Гц — картинка плавнее стандартных 60 Гц, хорошо подходит и для игр, и для стримов.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>Собрано для канала loki6726 · данные из dxdiag и параметров Windows</footer>
+</body>
+</html>
